@@ -31,6 +31,7 @@ Read `MISTAKES.md` in this folder once per competition, and again before the fin
   weights. In BirdCLEF 2026, 4 of the top 5 did this; it beat training from scratch.
 
 5. Build a validation set shaped like the hidden test (domain, unseen identities, full pipeline). Seal half.
+   Unknown class mix: weight classes equally, fixed up front. Make hard classes by removing information.
    Check it against 2-3 board results once. From then on it is the judge.
 6. Get a working baseline (a public notebook is fine) AND start your own trained line: fine-tune or distill a strong
    (foundation) model on in-domain data, then self-train on the unlabeled test inputs. Keep this line alive to the end.
@@ -60,10 +61,11 @@ Read `MISTAKES.md` in this folder once per competition, and again before the fin
 - **GATE C, dropping your own line:** needs validation evidence, not a public move under 3 flips.
 - **GATE D, overruling validation with the board:** only if the board moved 3+ flips AND the validation is shown to
   be biased for this kind of change. Write which.
-- **GATE E, any written doctrine** ("the board is the only judge", "fine-tunes never transfer"): date it and list
-  its evidence. Re-check it when the evidence changes.
+- **GATE E, any written doctrine** ("the board is the only judge", "fine-tunes never transfer", "X is a NO-GO"): date it,
+  list its evidence and the scale tried. Re-check it when the evidence changes.
 - **GATE F, final pick:** pick A = strongest validation evidence; pick B = different in kind. Never 2 near-clones,
   never a plain copy of a public notebook. Use the sealed half to rank candidates that tie on public.
+  Measure rank-1 agreement of A and B on validation (over ~90% = one bet). Check prize rules: training code for every artifact.
 - **GATE H, before any idea gets a slot:** `idea_size.py`. Oracle under 3 public flips or expected under 2 after
   shrink = no slot.
 - **GATE I, principle check:** every rule or prior needs a mechanism you can state, not only a score. Hand rules

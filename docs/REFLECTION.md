@@ -243,3 +243,24 @@ What he did that we did not:
 The lesson I take: **a principled mechanism is a better judge than any small score.** Every hand rule we added
 was a small, selected-on-the-board win, which is overfitting with extra steps. Real gains came from models that
 see the raw evidence.
+
+## 14. What places 2-6 did (Dec 15)
+
+Four more write-ups came out (2nd, 3rd, 4th, 6th). They tell one story from four sides.
+
+- **They did not trust the board, and it paid.** 2nd place gave up 0.569 public (0.427 private) for 0.551 public
+  (0.486 private). 3rd place watched public fall while their CV and private rose. 4th and 6th lost places by
+  choosing on small public leads or near-clone picks.
+- **The public notebook stack was the trap.** Every 2nd-place fusion with it scored 0.36-0.45 private, whatever its
+  public score. 6th place's public-model run went 0.513 -> 0.359. Our whole December lived on that stack.
+- **Our best line was their first step.** Our best private score (0.379) came from fine-tuning GLACIER. 2nd place did
+  the same, then used it to simulate 29M spectra and train a spectrum-to-SMILES model on them. We tried a de novo
+  writer once (0/64) and closed the door. Every top-6 team had a generator.
+- **Their judges were shaped like the hidden set:** classes weighted equally because the mix was unknown, hard
+  classes made by deleting the reference spectrum or DB entry, and leak audits that killed false gains.
+- **Two of them wrote no code by hand.** 2nd place used Claude Code and Codex; 6th used two LLMs, one to find holes in
+  the validation. Agents were not the edge. Choosing what to trust was.
+
+The lesson I add: **a NO-GO on a small try is not a NO-GO on the idea.** I closed generation and simulation after
+small tests. The top teams made those two the core, at 100-1000x the scale.
+

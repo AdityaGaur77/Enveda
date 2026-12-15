@@ -43,6 +43,11 @@ public-private correlation was 0.57. So big paired moves on the board are real; 
    every trained component), with a sealed half you look at once. Tune on it, not on the board. The 2026
    BirdCLEF winner tuned post-processing on two domain-shaped validation splits and found those settings beat
    ones re-tuned on the board.
+   If the hidden mix of cases is unknown, give each case class equal weight and fix the weights before you
+   choose any model (CASMI26 4th place). Build hard classes by removing information (delete the reference
+   spectrum, delete the DB entry), not by filtering to the cases your change can fix.
+   A dose test beats a board score: CASMI26 3rd place raised one component 0% -> 30% -> 50% -> 100%; local CV
+   rose each step, private rose each step (0.472 -> 0.479), and public fell each step (0.560 -> 0.549).
 5. **Use the board for what it is good at:** catching broken runs (big drops), checking that a feature runs at
    all, and confirming large effects.
 6. **A tail change (ranks 2-25 under MRR, calibration, ordering below the top) moves the public board less
@@ -65,10 +70,16 @@ public-private correlation was 0.57. So big paired moves on the board are real; 
    held-out data, the mechanism). Its public score only needs to be "not broken".
 2. Pick B = different in kind from A: a different model family, or a different change that is also validated. Two
    near-clones hedge nothing. Include a tail-ordering improvement if you have one validated.
-3. Never pick two variants that differ only in knobs tuned on public ties.
+3. Never pick two variants that differ only in knobs tuned on public ties. Measure it: count how often the two
+   picks put the same item at rank 1 on validation. Over ~90% = one bet twice. CASMI26 6th place picked two runs
+   at 98.1% agreement and left out a 72.8% run that scored +0.028 private. Ask: which competitive run is right
+   where pick A fails?
 4. Check the board's shape (ties, medal lines, tie-break rules). If thousands of teams sit on one copied score,
    a variant that beats the copy on private by any amount jumps the whole block, and an exact copy is worth no medal.
-5. Before the deadline: selections do not use submission slots; if none are selected Kaggle picks the best public
+5. Check prize rules before the pick: if winners must ship training code for every artifact, a pick built on
+   public parts with no training code can lose the prize. CASMI26 2nd place dropped its best public run (0.569)
+   for this; it scored 0.427 private, their pick 0.486.
+6. Before the deadline: selections do not use submission slots; if none are selected Kaggle picks the best public
    ones. A run still scoring at the deadline may finish but cannot be relied on for selection.
 
 ## Signs you are overfitting the board

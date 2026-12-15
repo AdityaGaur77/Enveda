@@ -56,3 +56,27 @@ MarvinTMB: 0.509 private from public rank 2,453. Custom models (forward fragment
 comparer, tree cross-attention), a de novo SMILES writer for catalogue misses, an absence gate, and no hand rules
 (no shields, locks, swap margins, ppm reorder, membership, NP-likeness or popularity). He treated eval as a guide and
 deleted narrative docs so agents read the code. Code: github.com/CarsonBurke/casmi.
+
+## Places 2, 3, 4 and 6 (write-ups, Dec 14-15)
+
+| Place | Private | Core | Public vs private lesson |
+|---|---|---|---|
+| 2 (Johnny Lee, Beaachcities) | 0.486 | Fine-tuned GLACIER on ~1.4M real spectra -> simulated 29M spectra for 6M NP-like structures -> trained FPNet and 4 spectrum-to-SMILES models (spectrum encoder + Qwen3.5-0.8B, formula first, then SMILES) | Dropped their 0.569 public fusion with the public notebook stack (0.427 private). All fusions with that stack: 0.36-0.45 private |
+| 3 (Camaro) | 0.473 | Leak-free 3-class composite CV; 6 scorers; set rankers with pairwise candidate-similarity attention; isomer "duel" models re-rank the top 25 | Raising the 80-channel pair features 0 -> 100%: CV and private up, public down. Rejected PubChem citation counts (+0.035 CV) on principle |
+| 4 (Jensen's mole(cule)s) | 0.465 | 7 scoring families -> LightGBM/XGBoost ranker -> gated rankers (DB head vs generated head) -> 4 two-way transformers (peaks->structure and structure->peaks) re-rank isomers | Conservative blend was +0.011 private over the pick; a 0.002 public lead decided it |
+| 6 (Kamil Machalica) | 0.455 (0.483 unpicked) | Contrastive spectrum-structure encoder, analog-conditioned SMILES writers, 3 "inverse judges" (writer score with peaks minus without peaks) | Two picks at 98.1% rank-1 agreement; the diverse run was +0.028 |
+
+What every top team shared and we did not have:
+- **A structure generator** (de novo SMILES writer) next to database search. Ours stopped at 0/64 exact.
+- **Models trained at scale on simulated spectra**, usually from a fine-tuned forward simulator. Our fine-tuned
+  GLACIER was step 1 of 2nd place's pipeline; we stopped there.
+- **A judge built per class**, with leak audits that changed verdicts (3rd: an 80-molecule isotope leak made a
+  pretrained fingerprint model look good; a within-molecule feature-shuffle control caught such cases).
+- **No popularity shortcuts.** Validation libraries are full of well-known molecules; the hidden set is not.
+- **Guard rails, not rank rules:** protected lists kept byte-identical, new candidates scored without changing
+  old scores, all-or-nothing fallback if a stage fails.
+
+Small domain facts worth reuse: correct positive-mode timsTOF m/z by one electron mass (+0.00054858 Da;
+3rd place: +0.003-0.004 public). Build the metric key in the metric's order: strip stereo, then canonical
+tautomer, then InChIKey first block (4th place: the other order changed 0.52% of NP keys).
+
