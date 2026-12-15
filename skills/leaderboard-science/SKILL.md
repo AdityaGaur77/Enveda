@@ -23,7 +23,9 @@ later decision is in flips, not in decimals.
 Log every board result with `python scripts/board_log.py add --log board_log.csv --name <new> --base <base>
 --public <x> --base-public <y> --n-public <n>`. It labels the move TIE (< 2 flips), WEAK (2-3) or SIGNAL (3+).
 A TIE is never a win or a loss. In CASMI26, 11 of our submissions tied at 0.543 public; their private scores
-ranged 0.364 to 0.379.
+ranged 0.364 to 0.379. Checked after the comp on 159 paired tests: under 2 flips, private went the public way
+19 times and the other way 19 times (a coin flip); at 3+ flips it went the public way 10 of 12 times, and paired
+public-private correlation was 0.57. So big paired moves on the board are real; small ones are noise.
 
 ## Rules
 

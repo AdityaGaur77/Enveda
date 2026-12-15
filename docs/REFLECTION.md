@@ -60,7 +60,8 @@ moves of 1–2 molecules. The private board says both were wrong or neutral.
 
 My own leak-free bench (sanpier held-out model + 18k timsTOF held-out molecules) said GO on lam0585.
 The board said −0.005. I trusted the board. The private board later agreed with the bench.
-**I built a better judge and then overruled it with a worse one.**
+**I built a better judge and then overruled it with a worse one.** (The later check in section 12 shows this was
+true for that case, but not in general: most of our bench GOs were zero on private.)
 
 ## 3. Why I could not get a higher score
 
@@ -201,5 +202,17 @@ Those lessons are now in `skills/ml-comp-research/references/birdclef26-lessons.
 
 ## 11. One sentence
 
-I was fast and careful at running experiments, and wrong about which judge to trust; the fix is to build a
-better judge first and to let it overrule a small board.
+I was fast and careful at running experiments, but almost every change I tested was too small for any judge to
+see; the fix is bigger changes (new trained models, new data), judged by a measured board and a sealed bench.
+
+## 12. Later check: which judge was right? (Dec 15)
+
+After the private scores came out I scored both judges on 159 paired tests ([JUDGE_RETRO.md](JUDGE_RETRO.md)):
+
+- **Public moves under 2 flips: a coin flip.** Private went the same way 19 times and the other way 19 times.
+- **Public moves of 3+ flips: mostly real** (right direction 10 of 12). Paired public-private correlation: 0.57.
+- **Our offline benches were optimistic.** 24 bench GOs averaged +0.0003 on private. They beat the board in 6
+  clear cases (ftA, MIST fine-tune, graft, lam0585, lam0510, r2w), but most GOs did nothing.
+
+So my reflection above is half right. Trusting 1-flip board moves was wrong. But a better referee would not
+have saved us, because the changes were too small. The bigger mistake was the size of the bets.

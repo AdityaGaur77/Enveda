@@ -79,6 +79,7 @@ Full list: [docs/RESULTS.md](docs/RESULTS.md) and [docs/submissions.csv](docs/su
 | Folder | What is in it |
 |---|---|
 | [docs/REFLECTION.md](docs/REFLECTION.md) | What went wrong, why, what I would do next time |
+| [docs/JUDGE_RETRO.md](docs/JUDGE_RETRO.md) | After the comp: on 159 paired tests, did the public board or our offline benches predict private? |
 | [docs/HELPERS.md](docs/HELPERS.md) | How the opencode and Codex helper agents did, and how to run them better |
 | [docs/FEEDBACK.md](docs/FEEDBACK.md) | What the human told the agent, grouped by theme |
 | [docs/RESULTS.md](docs/RESULTS.md) | Every submission with public and private scores |
@@ -96,7 +97,7 @@ These are for the next competition. Copy them to `~/.claude/skills/`. Start with
 
 | Skill | Use it for |
 |---|---|
-| [skills/kaggle-comp-playbook](skills/kaggle-comp-playbook/SKILL.md) | **Start here.** Day-1-to-final-pick plan with hard gates, and [MISTAKES.md](skills/kaggle-comp-playbook/MISTAKES.md): 17 mistakes from this project, each with its evidence and the rule that blocks it |
+| [skills/kaggle-comp-playbook](skills/kaggle-comp-playbook/SKILL.md) | **Start here.** Day-1-to-final-pick plan with hard gates, and [MISTAKES.md](skills/kaggle-comp-playbook/MISTAKES.md): 19 mistakes from this project, each with its evidence and the rule that blocks it |
 | [skills/leaderboard-science](skills/leaderboard-science/SKILL.md) | How much a board move means; noise sizes; how to pick final submissions. Scripts: `lb_noise.py`, `board_log.py` (labels every board move TIE / WEAK / SIGNAL) |
 | [skills/ml-comp-research](skills/ml-comp-research/SKILL.md) | Validation first, error anatomy, pricing an idea before you spend a slot. Script: `price_idea.py`. Has the CASMI casebook and BirdCLEF 2026 lessons |
 | [skills/kaggle-code-comp-ops](skills/kaggle-code-comp-ops/SKILL.md) | Build a probe notebook, check it, make a CPU twin, push, babysit the queue, submit. Scripts: `probe.py`, `cpu_twin.py`, `babysit.sh`, `subs.py` |

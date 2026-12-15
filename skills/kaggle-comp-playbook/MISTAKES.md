@@ -23,6 +23,8 @@ one rank-1 flip on public = 0.008).
 | 15 | Helper GO verdicts on tiny samples | GO on 4 fires; prices on a bench where truths were always in the pool | GO needs a held-out half, a control, ~10+ fires, listed bench artifacts | helper skill |
 | 16 | Overwrote a kernel folder by mistake | mkmulti overwrote kaggle/p531dp (Dec 14) | Builders refuse to overwrite (probe.py does) | ops skill |
 | 17 | Watchers died on a network error and nobody knew | SSL traceback killed the submit loop | Strict status parse, retry once, a status command | ops skill (babysit.sh) |
+| 18 | Bets too small for any judge | 139 of 159 paired tests moved public < 2 flips; inside that band private went the public way 19 times and the other way 19 times (docs/JUDGE_RETRO.md) | Most slots must test changes expected to move 3+ flips; tiny changes are not worth a slot | weekly step 8 |
+| 19 | Trusted offline bench GOs at face value | 24 bench GOs averaged +0.0003 on private; benches selected on themselves are optimistic too | Bench GO needs a sealed half; shrink the bench gain (expect about half or less) before pricing a slot | D |
 
 ## What went right (keep doing)
 

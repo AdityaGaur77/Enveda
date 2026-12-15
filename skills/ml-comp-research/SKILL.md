@@ -26,7 +26,9 @@ and what did not; read `references/birdclef26-lessons.md` at the start of a new 
 4. **Generate ideas from the anatomy.** Write "the default here is X" (the standard trick everyone tries) and
    look for the move specific to this data. Use the `antialgorithm` skill if installed. Options must differ in
    kind. One hypothesis per idea, stated as "rule R fixes bucket B because C".
-5. **Price** with `scripts/price_idea.py` (delta, fixes/hurts, same-size random control, split halves, CI).
+5. **Price** with `scripts/price_idea.py`. Bench gains are optimistic: in CASMI26, 24 bench GOs averaged +0.0003
+   on private. Shrink a bench gain by half or more before you decide it is worth a slot. The script gives delta, fixes/hurts,
+   a same-size random control, split halves and a CI.
    Floor = price with rescue set to zero. Log every priced idea in a ledger file with a running count.
 6. **Confirm on the sealed half**, then spend a submission. Pre-register what the board should show, using
    the flip size from `leaderboard-science/scripts/lb_noise.py`.
