@@ -1,0 +1,5 @@
+## Running it
+
+Use a T4 GPU with internet off, and keep every attached input (the competition data, 23 datasets and one notebook output). The commit run is a smoke test: it runs the whole pipeline on the 12 visible molecules, draws every figure and checks the final file, so expect it to take a while (the base pipeline stage alone took about 20 minutes in the saved run, and every stage including ICEBERG/GLACIER completed). When you submit, Kaggle reruns the notebook on the hidden test set and the full pipeline writes `submission.csv` to `/kaggle/working`. Nothing needs to be edited before saving or submitting.
+
+The larger code cells are stored compressed to fit Kaggle's source-size limit. Each one is unpacked, checked against a SHA-256 hash and then run, so the code that executes is exactly the original.

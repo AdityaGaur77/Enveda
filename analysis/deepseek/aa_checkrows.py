@@ -1,0 +1,20 @@
+import pandas as pd, json
+from pathlib import Path
+W = Path(r"C:\Users\adity\Downloads\Enveda\analysis\deepseek\work")
+pop = pd.read_parquet(W / "big_depth_population.parquet")
+win = pd.read_parquet(W / "big_depth_windows.parquet")
+print("pop")
+print(pop.head(5).to_string())
+print("win")
+print(win.head(5).to_string())
+print("same key order", (pop.key.astype(str).values[:5] == win.key.astype(str).values[:5]).all())
+print("key==sanpier in pop", (pop.key.astype(str) == pop.sanpier_key.astype(str)).mean())
+print("key==sanpier in win", (win.key.astype(str) == win.sanpier_key.astype(str)).mean())
+print("pop sanpier unique", pop.sanpier_key.nunique(), "win sanpier unique", win.sanpier_key.nunique())
+b = json.loads((W / "analog_bench.json").read_text())
+rows = pd.DataFrame(b["rows"])
+print(rows.columns.tolist())
+print(rows[["key", "truth_row", "n_rows", "n_unique", "rank_model", "rank_amax_k5"]].head(5).to_string())
+print("n errors", rows.error.notna().sum() if "error" in rows else 0)
+if "error" in rows:
+    print(rows[rows.error.notna()].to_string())

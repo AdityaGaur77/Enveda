@@ -1,0 +1,81 @@
+# competition data and third-party downloads must never be committed (competition rules)
+data/
+ext/
+ref_notebooks/
+work/
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pkl
+*.zip
+*.csv
+# generated experiment builds (rebuild with: python kaggle/tools/make_exp.py <name> --base <vNN> KEY=VALUE ...)
+kaggle/e*-*/
+kaggle/p-*/
+kaggle/g-*/
+kaggle/zz-*/
+kaggle/exp_*/
+kaggle/gputest_*/
+kaggle/queue.log
+kaggle/queue_runner.*
+kaggle/queue.json.tmp
+__pycache__/
+
+# generated v45+ experiment builds
+kaggle/v[0-9]*-*/
+# v62 SIM set cell holds train SMILES (rebuild: python analysis/rank_sim/build_sim_set.py)
+kaggle/nb_src/v62/c03s.py
+# MS-GPT / MIST downloads and build folders (third-party weights)
+work/mist_dataset/
+kaggle/nb_src/v65/c03s.py
+kaggle/nb_src/v66/c03s.py
+kaggle/nb_src/v69/c03s.py
+branch_p540/ 
+
+# local-only: tool caches, agent logs, scraped third-party data, bundled wheels (2026-12-13 cleanup)
+graphify-out/
+.overnight/
+.claude/settings.local.json
+research/scrape/
+research/kaggle_scan/
+analysis/outside/logs/
+analysis/deepseek/p524_kaggle_out/
+**/.wheels/
+**/site/
+*.gz
+*.whl
+*.log
+repo_clone/
+.kilo/
+
+# public release (2026-12-15): publish code + notes, not data outputs
+analysis/**/*.json
+analysis/**/*.txt
+analysis/**/*.csv
+analysis/**/*.out
+analysis/**/*.err
+analysis/**/*.diff
+analysis/**/*.b64
+analysis/**/*.seen
+analysis/**/.seen_*
+analysis/**/*.parquet
+research/**/*.txt
+research/**/*.json
+research/**/*.html
+kaggle/**/*.out
+kaggle/**/*.err
+kaggle/**/*.bak*
+kaggle/**/WATCH_STOP
+kaggle/ds_*/
+kaggle/*_out/
+**/queue.log
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.db
+*.sqlite
+research/**/lbraw/
+research/**/*.csv
+kaggle/**/out/

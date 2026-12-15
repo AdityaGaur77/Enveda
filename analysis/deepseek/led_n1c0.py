@@ -1,0 +1,11 @@
+import pandas as pd, numpy as np, os
+te = pd.read_parquet('data/test.parquet')
+print(te.shape, list(te.columns))
+print(te.head(2).to_string()[:800])
+print('mols', te.molecule_id.nunique(), 'rows/mol', te.groupby('molecule_id').size().describe().to_dict())
+print('adducts', te.adduct.value_counts().head(12).to_dict())
+sub = pd.read_csv('analysis/deepseek/p524_kaggle_out/baseline_submission.csv', dtype=str, keep_default_na=False)
+print('sub', sub.shape, sub.columns.tolist())
+n = sub.smiles.map(lambda s: len([x for x in s.split(';') if x]))
+print('listlen', n.describe().to_dict())
+print('mols in sub not in te', len(set(sub.molecule_id) - set(te.molecule_id.astype(str))))

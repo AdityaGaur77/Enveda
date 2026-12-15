@@ -1,0 +1,2 @@
+## 19. Neural rank-1 swap
+On lists that ICEBERG and GLACIER could not score, a same-formula candidate that V10, V9, CrossPhys and V11 all rate above the leader takes rank 1, and the leader moves to rank 2. Library-matched lists (0.825 and up) are skipped and at most 15 molecules change, those with the largest agreed margin. In the commit it is a dry run written to `c2_real_dryrun.csv`.

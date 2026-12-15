@@ -1,0 +1,16 @@
+import pandas as pd, numpy as np, json
+W='analysis/deepseek/work/'
+q=pd.read_parquet(W+'r5_queries2_all.parquet')
+print('queries', q.shape, list(q.columns))
+print(q.head(3).to_string()[:1200])
+c=pd.read_parquet(W+'r5_pool_cands2_all.parquet')
+print('\ncands', c.shape, list(c.columns))
+print(c.head(3).to_string()[:800])
+print('\nsrc counts'); print(c.src.value_counts().to_string())
+print('\nqueries with >=1 coconut cand:', c[c.src=='coconut'].qk.nunique(), '/', c.qk.nunique())
+t=pd.read_parquet(W+'r5_pool_cands_tims.parquet')
+print('\ntims cands', t.shape, list(t.columns)); print(t.src.value_counts().to_string())
+qt=pd.read_parquet(W+'r5_queries2_all.parquet')
+print('\nmass npy check')
+m=np.load('ext/ahmedberatozer__casmi26-pubchem-tier/pc_mass.npy',mmap_mode='r')
+print('pc_mass', m.shape, m.dtype, m[:5])

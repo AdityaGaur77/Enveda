@@ -1,0 +1,2 @@
+## 11. Structure priors
+APRIOR (adduct pattern), UNIQ (one structure per molecule), NPX (natural-product likeness), NPF (biosynthetic family) and E180X (synthetic-library demotion), followed by a summary of what each layer changed.

@@ -1,0 +1,118 @@
+{
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.15"
+  },
+  "kaggle": {
+   "accelerator": "nvidiaTeslaT4",
+   "dataSources": [
+    {
+     "sourceType": "competition",
+     "sourceId": 143318
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21146315
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21057797
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21147023
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21021253
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21320784
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21343139
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21543924
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 21177404
+    },
+    {
+     "sourceType": "datasetVersion",
+     "sourceId": 19518628
+    },
+    {
+     "sourceType": "kernelVersion",
+     "sourceId": 364605128
+    }
+   ],
+   "isInternetEnabled": false,
+   "language": "python",
+   "sourceType": "notebook",
+   "isGpuEnabled": false
+  },
+  "casmi": {
+   "frag_lib_gate": 0.87,
+   "frag_on_v2": true,
+   "frozen_source_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+   "neural_final_model_sha256": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+   "overlay_sha256": "cd1594b3bbfa75ce30997559c5403438b7cec011879dcb9c0d48e111715dd85d",
+   "physical": true,
+   "physical_source_sha256": "eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7",
+   "provenance": false,
+   "upstream": "romantamrazov/casmi-2026-spectral-parallax version 22",
+   "upstream_casmi_metadata": {
+    "control": "V2",
+    "control_user_reported_mrr25": 0.468,
+    "experimental_mrr25": null,
+    "frozen_source_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+    "overlay_sha256": "cd1594b3bbfa75ce30997559c5403438b7cec011879dcb9c0d48e111715dd85d",
+    "physical_source_sha256": "eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7",
+    "source_file": "/mnt/data/lb-0-468-balanced-acquisition-evidence.ipynb"
+   },
+   "variant": "CUSTOM",
+   "w_mid": 0.75,
+   "w_top": 0.25,
+   "v9": {
+    "base": "zz3t3rn41__enveda-np-gold-apex-v22.ipynb",
+    "base_sha256": "6ca34700d3a68ea5710a1e57c0ebb38c15745e66ff66a4d932b06acc69043c95",
+    "rr_features_sha256": "aec9012e72324095308af81c1408aa36f6a44cb00f6d4389e87529a68329d176",
+    "rr_overlay_sha256": "e83b7986c46d0ef02bc6cfde17e891c9e7ee66a0eed8c716f5e3474e5663ccf7",
+    "model_sha256": "3b80e1c9adf90721c99bb4e817a05379dd8b26e0988a001bd112330a66d9122b"
+   }
+  },
+  "papermill": {
+   "default_parameters": {},
+   "duration": 20.406996,
+   "end_time": "2026-11-02T16:07:11.541333+00:00",
+   "environment_variables": {},
+   "exception": null,
+   "input_path": "__notebook__.ipynb",
+   "output_path": "__notebook__.ipynb",
+   "parameters": {},
+   "start_time": "2026-11-02T16:06:51.134337+00:00",
+   "version": "2.7.0"
+  }
+ },
+ "nbformat_minor": 4,
+ "nbformat": 4
+}

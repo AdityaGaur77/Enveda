@@ -1,0 +1,34 @@
+# graphify: map our code only; skip data, downloads, run outputs and generated notebook copies
+work/
+ext/
+data/
+ref_notebooks/
+research/kaggle_scan/nb/
+research/kaggle_scan/txt/
+graphify-out/
+**/__pycache__/
+kaggle/p464-*/
+kaggle/nn480*/
+kaggle/nnens*/
+kaggle/midx479*/
+kaggle/e[0-9]*/
+kaggle/g-*/
+kaggle/p-*/
+kaggle/nn2-s*/
+kaggle/gputest_*/
+*.parquet
+*.npy
+*.npz
+*.pt
+*.ckpt
+*.zip
+*.log
+*.out
+*.err
+*.bak*
+*.tsv
+*.csv
+*.ipynb
+
+# Kaggle run output with vendored site-packages (pytorch_lightning etc.), not project code
+analysis/deepseek/p524_kaggle_out/

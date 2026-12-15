@@ -1,0 +1,20 @@
+import pandas as pd, os
+D = r'C:\Users\adity\Downloads\Enveda\analysis\deepseek\p524_kaggle_out\natural_product_knowledge_table'
+np_ = pd.read_parquet(os.path.join(D,'natural_products.parquet'))
+print('kingdoms null', np_.kingdoms.isna().sum())
+print(np_.kingdoms.value_counts().head(20).to_string())
+print()
+print('npatlas_origin', np_.npatlas_origin.value_counts(dropna=False).head(20).to_string())
+print()
+# enveda np examples
+tr = pd.read_parquet(r'C:\Users\adity\Downloads\Enveda\data\train.parquet', columns=['ingest_lib','inchikey14'])
+ex = tr[tr.ingest_lib=='enveda-np-examples'].drop_duplicates('inchikey14')
+print('np-examples keys', len(ex))
+m = ex.merge(np_[['ik14','kingdoms','npatlas_origin','np_pathway','np_superclass','n_organisms','n_references','top_genera']], left_on='inchikey14', right_on='ik14', how='left')
+print('matched in NP table', m.ik14.notna().sum())
+print(m.kingdoms.value_counts(dropna=False).to_string())
+print()
+print('origin x kingdoms:')
+print(pd.crosstab(m.npatlas_origin.fillna('-'), m.kingdoms.fillna('-')))
+print()
+print(m[m.kingdoms.notna() & ~m.kingdoms.fillna('').str.contains('Archaeplastida')][['inchikey14','kingdoms','npatlas_origin','np_pathway','np_superclass','n_organisms','top_genera']].to_string(max_colwidth=32))

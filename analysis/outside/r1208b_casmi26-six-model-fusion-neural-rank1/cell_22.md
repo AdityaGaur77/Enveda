@@ -1,0 +1,2 @@
+## 8. Molecular networking
+N-1c reranks candidates using similar spectra elsewhere in the test set, D-L1 adds anchors from the training library and edit-mass plausibility, and a dual-mode mass check uses molecules seen in both ion modes.

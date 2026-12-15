@@ -1,0 +1,6 @@
+# TASK_AN_DELTA — the mass difference between query and anchor is a clue the vote ignores
+Analog voting (kaggle/p514-analog) takes the 5 nearest library spectra (modified cosine allows a precursor shift) and votes by
+Tanimoto. Each anchor also tells us delta = query precursor - anchor precursor (e.g. +15.995 O, +14.016 CH2, +162.053 hexose,
++42.011 acetyl, -18.011 H2O). Idea: boost tier candidates whose formula equals anchor formula + the formula of delta (match the
+delta to a small list of common modifications within 5 mDa), and/or whose structure contains the anchor's scaffold. On the analog
+bench (analog_deployed*.py) measure mrr5/gain vs the deployed vote, warm and cold. Before you start, read analysis/deepseek/ANTIALGORITHM.md and apply its rule to every design choice in this job: name the default first, then move away from it using a fact about this project. SMALL JOB: finish within 45 minutes; if time runs short, write what you measured so far. Rules: write only under analysis/deepseek/. No Kaggle, no web, no push, no submit, no NIST. Leak-free (exclude the query's own InChIKey-14 under the metric key; report warm and cold as in an_cold.md). Verdict first; NO-GO is fine. Write analysis/deepseek/an_delta.md.

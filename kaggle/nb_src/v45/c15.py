@@ -1,0 +1,156 @@
+BASE_ICE = True          # v19/v20: False = ICEBERG re-scoring of the base list switched off (PubChem-list ICEBERG kept)
+# ICEBERG post-ranker isomer re-scoring (casmi26-iceberg). Optional: any failure keeps the ranker order.
+import gc
+ICE_SCORES, ice_stats = {}, dict(molecules=0, changed_top25=0, changed_top1=0)
+try:
+    ICE_PKG = os.path.dirname(find('casmi26-iceberg/**/ice_runner.py'))
+    sys.path.append(ICE_PKG)
+    import fuse as ice_fuse
+    del V, E, bank; gc.collect(); torch.cuda.empty_cache()
+    # priority: molecules without a library-level match first (class 1 rarely changes), then the rest
+    mids = sorted(BASE, key=lambda m: BASE[m][2])
+    cands = {m: (ice_fuse.ice_candidates(BASE[m][0], BASE[m][4], TOPN) if BASE_ICE else []) for m in mids}
+    if ENG:                              # ADDED (ICE_UNION): also score our engine's candidates (same-formula groups
+        from rdkit.Chem.rdMolDescriptors import CalcMolFormula as _CMF   # formed over the v4g top-N + engine top-40)
+        from rdkit import Chem as _Ch
+        def _f2(s):
+            try:
+                return _CMF(_Ch.MolFromSmiles(s))
+            except Exception:
+                return s
+        n_add = 0
+        for m in mids:
+            e = ENG.get(str(m))
+            if not e or not e.get('smiles'):
+                continue
+            bs, bk, bf = list(BASE[m][0][:TOPN]), set(BASE[m][1][:TOPN]), list(BASE[m][4][:TOPN])
+            es = [s for s, k in zip(e['smiles'][:40], e['keys'][:40]) if k not in bk]
+            ef = [_f2(s) for s in es]
+            extra = ice_fuse.ice_candidates(bs + es, bf + ef, len(bs) + len(es))
+            before = len(cands.get(m, []))
+            cands[m] = list(dict.fromkeys(list(cands.get(m, [])) + extra))
+            n_add += len(cands[m]) - before
+        print('ICE_UNION: engine candidates added to ICE input:', n_add, flush=True)
+    if ICE_PC:                          # also the PubChem-only list of molecules the v3.6 gate may use (lib_max < LIB_TAU)
+        from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+        from rdkit import Chem as _Chem
+        def _form(s):
+            try:
+                return CalcMolFormula(_Chem.MolFromSmiles(s))
+            except Exception:
+                return s
+        for m in mids:
+            p = PC.get(m) if isinstance(PC, dict) else None
+            if p and p.get('pc') and BASE[m][2] < LIB_TAU:
+                p['pc_form'] = [_form(x) for x in p['pc']]
+                extra = ice_fuse.ice_candidates(p['pc'], p['pc_form'], 25)
+                cands[m] = list(dict.fromkeys(list(cands.get(m, [])) + extra))
+    cands = {m: c for m, c in cands.items() if c}
+    items = ice_fuse.build_ice_input(te, cands)
+    print('ICE input molecules', len(items), 'candidates', sum(len(it['cands']) for it in items), f'{time.time()-T0:.0f}s', flush=True)
+    # v45: ICEBERG coverage control. items are in lib_max order (lowest first). Only the selected molecules go to
+    # ICEBERG; the others keep {smiles: None} entries, exactly like molecules the time budget did not reach (public v44:
+    # 300 s -> ~70 molecules), so GLACIER still re-scores them in the final list.
+    _lm = {str(m): BASE[m][2] for m in BASE}
+    ice_items = [it for it in items if it['spectra'] and _lm.get(it['mid'], 0.0) < CFG['ICE_GATE_TAU']]
+    if CFG['ICE_MH_ONLY']:                 # v45: like GLACIER, ICEBERG sees [M+H]+ spectra only
+        ice_items = [dict(it, spectra=[s for s in it['spectra'] if s.get('adduct') == '[M+H]+']) for it in ice_items]
+        ice_items = [it for it in ice_items if it['spectra']]
+    if CFG['ICE_MAX_MOLS'] > 0:
+        ice_items = ice_items[:CFG['ICE_MAX_MOLS']]
+    print('v45 ICE coverage: molecules sent', len(ice_items), 'of', len(items), '| max lib_max sent',
+          round(max([_lm.get(it['mid'], 0.0) for it in ice_items] or [0.0]), 3), flush=True)
+    ICE_SCORES = ice_fuse.run_ice(ICE_PKG, ice_items, workdir='/kaggle/working/ice_work', device='cuda', budget_s=ICE_BUDGET,
+                                  site='/kaggle/working/ice_site')
+    for it in items:
+        ICE_SCORES.setdefault(it['mid'], {c: None for c in it['cands']})
+    meta_f = '/kaggle/working/ice_work/ice_out.json.meta.json'
+    if os.path.exists(meta_f):
+        print('ICE meta', open(meta_f).read()[:1500])
+except Exception as e:
+    print('ICE FAILED -> ranker order kept:', repr(e))
+# v4h: GLACIER third re-scoring term (casmi26-glacier) on the SAME runner input; any GLACIER failure -> v4g (ICE only)
+GL_SCORES, gl_stats, GL_LAM, GL_BUDGET = {}, dict(molecules=0, changed_vs_ice_top25=0, changed_vs_ice_top1=0), CFG['GL_LAM'], CFG['GL_BUDGET']
+try:
+    GL_PKG = os.path.dirname(find('casmi26-glacier/**/gl_runner.py'))
+    sys.path.append(GL_PKG)
+    import gl_fuse
+    gc.collect(); torch.cuda.empty_cache()   # ICE ran in its own (finished) process; free the notebook's cached GPU memory
+    gl_items = [dict(it, spectra=[s for s in it['spectra'] if s.get('adduct') == '[M+H]+']) for it in items]   # v29: GLACIER on [M+H]+ only (v27: +0.006)
+    gl_items = [it for it in gl_items if it['spectra']]
+    print('v29 GLACIER [M+H]+ only: molecules', len(gl_items), 'of', len(items))
+    GL_SCORES = gl_fuse.run_gl(GL_PKG, gl_items, workdir='/kaggle/working/gl_work', device='cuda', budget_s=GL_BUDGET,
+                               site='/kaggle/working/ice_site', wheels=os.path.join(ICE_PKG, 'wheels'))
+    meta_f = '/kaggle/working/gl_work/gl_out.json.meta.json'
+    print('GL meta', open(meta_f).read()[:1500] if os.path.exists(meta_f) else 'missing')
+except Exception as e:
+    GL_SCORES = {}
+    print('GL FAILED -> v4g behaviour (ICE only):', repr(e))
+def gl_of(m):
+    g = GL_SCORES.get(str(m), {}) if isinstance(GL_SCORES, dict) else {}
+    return g if isinstance(g, dict) and any(v is not None for v in g.values()) else {}
+def gl_rerank(order0, smis, keys, scs, forms, ice, gl, top_n, tag=''):
+    # z(scs) + ICE_LAM z(ice) + GL_LAM z(gl) in the same slots; no GL scores / any failure -> order0 (= v4g order)
+    if not gl:
+        return order0
+    try:
+        o = gl_fuse.rerank_multi(smis, keys, scs, forms, [ice, gl], [ICE_LAM, GL_LAM], top_n=top_n)
+    except Exception as e:
+        print('gl rerank failed', tag, repr(e)); return order0
+    for k, v in (('molecules', 1), ('changed_vs_ice_top25', int(o[:25] != order0[:25])), ('changed_vs_ice_top1', int(o[:1] != order0[:1]))):
+        gl_stats[tag + k] = gl_stats.get(tag + k, 0) + v
+    return o
+SCALES_BASE = None
+if FUSE_MODE == 'global':                 # v45: one scale per column over all base lists (see c14b)
+    _ent = []
+    for m in BASE:
+        _s, _k, _lm0, _sc, _f = BASE[m]
+        _ice = ICE_SCORES.get(str(m), {}) if ICE_SCORES else {}
+        if BASE_ICE and _ice and any(v is not None for v in _ice.values()):
+            _ent.append((_s, _k, _sc, _f, [_ice, gl_of(m)], TOPN))
+    SCALES_BASE = fit_scales(_ent)
+    print('v45 global fusion scales (base lists; ranker, ICEBERG, GLACIER):', SCALES_BASE, '| lists', len(_ent))
+    _ent = []
+    for m in BASE:
+        _p = PC.get(m) if (ICE_PC and isinstance(PC, dict)) else None
+        _ice = ICE_SCORES.get(str(m), {}) if ICE_SCORES else {}
+        if _p and _p.get('pc_form') and _ice:
+            _ent.append((_p['pc'], _p['pc_keys'], _p['pc_fz'], _p['pc_form'], [_ice, gl_of(m)], 25))
+    SCALES_PC = fit_scales(_ent)
+    print('v45 global fusion scales (PubChem lists; f.z, ICEBERG, GLACIER):', SCALES_PC, '| lists', len(_ent))
+for m in list(BASE):
+    smis, keys, lib_max, scs, forms = BASE[m]
+    ice = ICE_SCORES.get(str(m), {}) if ICE_SCORES else {}
+    gl = gl_of(m)
+    if BASE_ICE and ice and any(v is not None for v in ice.values()):
+        try:
+            if FUSE_MODE == 'global':
+                order = rerank_global(smis, keys, scs, forms, [ice, gl], [ICE_LAM, GL_LAM], TOPN, SCALES_BASE)
+            else:
+                order = ice_fuse.rerank(smis, keys, scs, forms, ice, lam=ICE_LAM, top_n=TOPN)
+                order = gl_rerank(order, smis, keys, scs, forms, ice, gl, TOPN)
+            s2 = [smis[i] for i in order]; k2 = [keys[i] for i in order]
+            ice_stats['molecules'] += 1
+            ice_stats['changed_top25'] += int(s2[:25] != smis[:25]); ice_stats['changed_top1'] += int(bool(s2) and s2[0] != smis[0])
+            smis, keys = s2, k2
+        except Exception as e:
+            print('rerank failed', m, repr(e))
+    BASE[m] = (smis[:25], keys[:25], lib_max)
+    p = PC.get(m) if (ICE_PC and isinstance(PC, dict)) else None
+    if p and p.get('pc_form') and ice:
+        try:                             # re-order the PubChem list by z(f.z) + lam z(ice) inside same-formula groups;
+            if FUSE_MODE == 'global':
+                o = rerank_global(p['pc'], p['pc_keys'], p['pc_fz'], p['pc_form'], [ice, gl], [ICE_LAM, GL_LAM], 25, SCALES_PC)
+            else:
+                o = ice_fuse.rerank(p['pc'], p['pc_keys'], p['pc_fz'], p['pc_form'], ice, lam=ICE_LAM, top_n=25)
+                o = gl_rerank(o, p['pc'], p['pc_keys'], p['pc_fz'], p['pc_form'], ice, gl, 25, 'pc_')
+            fz0 = p['pc_fz'][0]          # the gate keeps using the ORIGINAL top f.z (rel), so gate decisions are unchanged
+            p['pc'] = [p['pc'][i] for i in o]; p['pc_keys'] = [p['pc_keys'][i] for i in o]
+            if p.get('pc_pop') and len(p['pc_pop']) == len(o):
+                p['pc_pop'] = [p['pc_pop'][i] for i in o]      # v31: keep popularity aligned with the re-ordered list
+            p['pc_fz'] = [fz0] + [p['pc_fz'][i] for i in o][1:]
+            ice_stats['pc_changed'] = ice_stats.get('pc_changed', 0) + int(o[:1] != [0])
+        except Exception as e:
+            print('pc rerank failed', m, repr(e))
+print('ICE rerank stats', ice_stats, f'{time.time()-T0:.0f}s')
+print('GL rerank stats', gl_stats, f'{time.time()-T0:.0f}s')

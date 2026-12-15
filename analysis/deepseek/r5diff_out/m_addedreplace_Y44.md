@@ -1,0 +1,2 @@
+## 13. Analog channel
+The analog code and LightGBM ranker files from V66AG's public Output (hash-checked), then the channel itself: library neighbours shifted by a known biotransformation, edited into candidate analogs and ranked. This version caps the per-molecule loop by time, saves the top structures for the rank-2 insert, and uses up to 12 library neighbours per molecule (`TOP_NEIGHBOURS = 12`, up from 8).

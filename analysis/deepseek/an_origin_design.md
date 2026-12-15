@@ -1,0 +1,13 @@
+# AN-ORIGIN pre-design checks
+
+The three approaches most people would try first, set aside before implementation:
+
+1. Train an `enveda-180` versus other-source classifier on generic molecular descriptors, then blend its probability into every candidate score. Rejected: the requested unit is a tier row's neighbourhood in the actual 183k-key source library, not a source-label classifier; a supervised probability could also smuggle in the class prior this task explicitly excludes.
+2. Use an off-the-shelf NP-likeness / natural-product score or broad chemical-class probability as the origin proxy. Rejected: `classprior.md` and the NP-likeness work already own those hypotheses, while this task asks whether a candidate is close to the particular molecules Enveda ingested.
+3. Fit a global weighted blend (or learning-to-rank model) of origin and analogue votes on the 100 bench truths and ship the best-tuned weight. Rejected: 100 paired rows cannot support a flexible fitted reranker without bench overfitting; the requested falsification is the unfit origin score, analogue score, and their product/rank-sum, with the shipped analogue as baseline.
+
+Required choices are not treated as creative defaults: maximum Tanimoto and k-NN density are specified by the task, and the exact `an_cold.md` / `an_var.md` bench is required. The experiment will preserve those frozen rows and scores, compute neighbourhood evidence only from local data, exclude each query's own key, and run the truth-near-duplicate cut as an explicit sensitivity analysis rather than quietly using truth information in a deployable score.
+
+Choice checks for the planned measurement: (a) a generic similarity report could fit another project, so this one must use the frozen PubChem ±10 ppm tiers, the shipped five analogue slots, and source-specific holdouts; (b) a new learned ranker is the common first move and is not used; (c) comparing a candidate against the distinct `enveda-180` key set fits here because 99/100 frozen truths are sourced only there and the hypothesis is library-building neighbourhood, not natural-product class.
+
+Decision rule fixed after the one-query mechanics pilot and before the 100-query results: a GO needs at least +0.008 ordinary merged MRR@25 over the shipped analogue with the paired 95% CI above zero, must retain the gain after the 0.95 truth-reference cut, and must not be negative with cold analogue retrieval. An uncut-only win is near-duplicate evidence, not a deployable result. All four max/density × product/rank-sum arms and both cut states remain in the report; no post-hoc weight tuning is allowed.

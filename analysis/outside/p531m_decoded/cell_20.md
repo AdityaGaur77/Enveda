@@ -1,0 +1,2 @@
+## 7. Mass prior, Variant M merge and deduplication
+The timsTOF mass-accuracy prior on ranks 2-25, rank 1 from the fragment check, documentation priors, and InChIKey-14 deduplication with outsider backfill.

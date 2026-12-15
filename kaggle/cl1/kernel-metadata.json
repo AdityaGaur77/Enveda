@@ -1,0 +1,22 @@
+{
+  "id": "ditygr/casmi26-cl1",
+  "title": "casmi26 cl1",
+  "code_file": "cl1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "ditygr/casmi26-glacier-ft-data2",
+    "ditygr/rdkit-cp313-wheel",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4X2"
+}

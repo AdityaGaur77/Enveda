@@ -1,0 +1,2 @@
+## 4. Pinned sources and stage machinery
+The helper modules and the frozen baseline notebook (embedded byte for byte and checked by hash), the stage runner, and the untrained fragment re-scorer used by the physical check.

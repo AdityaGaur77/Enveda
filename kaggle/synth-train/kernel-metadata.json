@@ -1,0 +1,27 @@
+{
+  "id": "ditygr/casmi26-synth-train",
+  "title": "casmi26 synth train",
+  "code_file": "casmi26-synth-train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "sanpier/casmi-spectrum-model-v1",
+    "vedrinjeliazkov/casmi26-scorer-wheels-1028"
+  ],
+  "kernel_sources": [
+    "ditygr/casmi26-synth-sim1",
+    "ditygr/casmi26-synth-sim2",
+    "ditygr/casmi26-synth-sim3",
+    "ditygr/casmi26-synth-sim4"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4X2"
+}

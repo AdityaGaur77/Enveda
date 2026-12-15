@@ -1,0 +1,37 @@
+# ===== v30 experiment knobs: experiments edit only this dict =====
+CFG = dict(
+    POOLPOP_MU=0.15,                  # popularity weight in the engine-1 list re-rank (pop units: log1p SID + log1p PMID)
+    POP_LAM=0.25, POP_UNION=200,      # PubChem-only channel popularity weight and popularity union depth
+    NP_W_LOTUS=0.0, NP_W_NPATLAS=0.0, # extra prior (pop units) for LOTUS / NPAtlas members in the engine-1 re-rank
+    TOPN=60, ICE_LAM=1.0, GL_LAM=1.0, ICE_BUDGET=5400, GL_BUDGET=4000,
+    ALPHA=0.6, KRR=3.0,               # weighted reciprocal-rank fusion: engine-2 weight and rank offset
+    LIB_TAU=0.9, REL_TH=600.0,        # PubChem merge gate
+    FINAL_FILTER='none',              # probe: 'none' | 'train' | 'coconut' | 'pubchem' | 'gen'
+    POOLCH_BETA=0.0, POOLCH_POP_LAM=0.25,   # v32 clean pool channel: RRF vote weight on the final list, its popularity weight
+    FINAL_SOURCE='v29',               # 'v29' or 'poolch' (probe: submit the clean pool channel alone)
+    TRAIN_GATE_TAU=0.0,               # v33: train candidates with library max-sim below this move behind the others
+    VEND_W_NPSPEC=0.0, VEND_W_BIOACT=0.0, VEND_W_TCM=0.0, VEND_W_LNVEND=0.0,   # v34 vendor bonus (pop units)
+    FINAL_POP_LAM=0.0,                # v31: popularity as a third re-scorer of same-formula groups in the final list
+    ENG_PAIR_W=0.0,                   # v45: engine-2 pair-LambdaRank tail weight (public v44: 0.15, top-1 kept; 0 = off)
+    ICE_MAX_MOLS=0,                   # v45: ICEBERG only for the N molecules with the lowest lib_max (0 = all)
+    ICE_GATE_TAU=99.0,                # v45: ICEBERG only for molecules with lib_max below this
+    FINAL_CLEAN=0,                    # v45: 1 = drop unparsable SMILES and score-key duplicates from the final lists
+    ICE_MH_ONLY=0,                    # v45: 1 = ICEBERG uses [M+H]+ spectra only (GLACIER already does)
+    ENG1_BANK='full1',                # v45: engine-1 FPNet bank: 'full1' | 'full1+A' | 'full1+A+B' (logits averaged)
+    PC_BANK='AB',                     # v45: PubChem-channel FPNet bank: 'AB' (v3 A+B) | 'AB+full1'
+    FUSE_MODE='z',                    # v45: isomer re-scoring: 'z' (public, per-group z) | 'global' (one scale per column)
+    GL_BASE=0,                        # v46: 1 = GLACIER also re-scores the engine-1 base lists when ICEBERG has no scores
+)
+os.environ['CASMI_ENG_PAIR_W'] = str(CFG['ENG_PAIR_W'])
+POP_LAM, POP_UNION = CFG['POP_LAM'], CFG['POP_UNION']
+os.environ['CASMI_POP_LAM'] = str(POP_LAM); os.environ['CASMI_POP_UNION'] = str(POP_UNION)
+LIB_TAU, REL_TH = CFG['LIB_TAU'], CFG['REL_TH']
+TOPN, ICE_LAM, ICE_BUDGET = CFG['TOPN'], CFG['ICE_LAM'], CFG['ICE_BUDGET']
+VEND_W = [CFG['VEND_W_NPSPEC'], CFG['VEND_W_BIOACT'], CFG['VEND_W_TCM'], CFG['VEND_W_LNVEND']]
+VEND_DIR = os.path.dirname(find('pc_vflags.npy')) if any(VEND_W) else ''
+os.environ['CASMI_VEND_DIR'] = VEND_DIR; os.environ['CASMI_VEND_W'] = ','.join(str(w) for w in VEND_W)
+def vend_bonus(vf, nv):
+    vf = np.asarray(vf).astype(np.int64); nv = np.asarray(nv).astype(np.float64)
+    return (VEND_W[0] * ((vf & 1) > 0) + VEND_W[1] * ((vf & 2) > 0) + VEND_W[2] * ((vf & 16) > 0)
+            + VEND_W[3] * np.log1p(nv))
+print('v30 CFG', CFG)
