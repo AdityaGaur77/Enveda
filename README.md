@@ -15,7 +15,8 @@ every submission with its score, and a long reflection on what went wrong.
 | Best public score | **0.543** | rank 99 of 7,425 teams on the public board |
 | Final private score | **0.373** | from the 2 notebooks we picked (`p531wcap`, `p531rbu`) |
 | Best private score we ever made | **0.379** | 3 times: Oct 15–16 (our own GLACIER fine-tune) and one Dec 12 run |
-| Leader | 0.595 public | |
+| Public leader | 0.595 public | fell to rank 253 on private (0.386) |
+| Private winner (unverified) | 0.509 private | MarvinTMB, rank 2,453 on the public board (0.529); no hand rules, own models |
 | Official private rank | *to be added* | |
 
 ![Public score climbed +0.124 while private moved +0.016](docs/public_vs_private.png)
@@ -97,7 +98,7 @@ These are for the next competition. Copy them to `~/.claude/skills/`. Start with
 
 | Skill | Use it for |
 |---|---|
-| [skills/kaggle-comp-playbook](skills/kaggle-comp-playbook/SKILL.md) | **Start here.** Day-1-to-final-pick plan with hard gates, and [MISTAKES.md](skills/kaggle-comp-playbook/MISTAKES.md): 19 mistakes from this project, each with its evidence and the rule that blocks it |
+| [skills/kaggle-comp-playbook](skills/kaggle-comp-playbook/SKILL.md) | **Start here.** Day-1-to-final-pick plan with hard gates, and [MISTAKES.md](skills/kaggle-comp-playbook/MISTAKES.md): 21 mistakes from this project, each with its evidence and the rule that blocks it |
 | [skills/leaderboard-science](skills/leaderboard-science/SKILL.md) | How much a board move means; noise sizes; how to pick final submissions. Scripts: `lb_noise.py`, `board_log.py` (labels every board move TIE / WEAK / SIGNAL) |
 | [skills/ml-comp-research](skills/ml-comp-research/SKILL.md) | Research and ideas: a research sweep (past winners first), error anatomy, a weekly idea portfolio, a size gate, pricing, an idea ledger. Scripts: `idea_size.py` (is the idea big enough to see?), `price_idea.py`. Has the CASMI casebook and BirdCLEF 2026 top-5 lessons |
 | [skills/kaggle-code-comp-ops](skills/kaggle-code-comp-ops/SKILL.md) | Build a probe notebook, check it, make a CPU twin, push, babysit the queue, submit. Scripts: `probe.py`, `cpu_twin.py`, `babysit.sh`, `subs.py` |

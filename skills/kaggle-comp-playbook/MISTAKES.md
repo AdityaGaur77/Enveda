@@ -25,6 +25,8 @@ one rank-1 flip on public = 0.008).
 | 17 | Watchers died on a network error and nobody knew | SSL traceback killed the submit loop | Strict status parse, retry once, a status command | ops skill (babysit.sh) |
 | 18 | Bets too small for any judge | 139 of 159 paired tests moved public < 2 flips; inside that band private went the public way 19 times and the other way 19 times (docs/JUDGE_RETRO.md) | Most slots must test changes expected to move 3+ flips; tiny changes are not worth a slot | weekly step 8 |
 | 19 | Trusted offline bench GOs at face value | 24 bench GOs averaged +0.0003 on private; benches selected on themselves are optimistic too | Bench GO needs a sealed half; shrink the bench gain (expect about half or less) before pricing a slot | D |
+| 20 | Built the pipeline from hand rules | Our final stack: library shields, rank-1 locks, swap margins, popularity and NP priors. The private winner (0.509, from public rank 2,453) banned every one of these; 797 teams on the copied public stack landed near 0.370 | No rule without a mechanism. Prefer a learned component that sees the raw evidence over a threshold. A rule that wins only on the board is overfitting | H |
+| 21 | Long narrative docs for agents | HANDOFF.md grew to 2,797 lines. The winner deleted all docs except eval records: agents "narrativize" from docs and drift | Keep docs to eval records and a short status. Make agents read the code | helper skill |
 
 ## What went right (keep doing)
 

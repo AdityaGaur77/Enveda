@@ -49,3 +49,10 @@ On a leak-free bench: ~35-40% of truths absent from the 25-list (lost in same-ma
 isomers, not wrong mass or adduct); of the remaining MRR loss ~80% was truth at rank 2-5, nearly always a
 same-formula isomer. Within that, a ring-closed form vs its open-chain isomer was the one pattern with
 support (CP ranks the closed form #1). Error anatomy first, rule second.
+
+## The private winner (added Dec 15, unverified)
+
+MarvinTMB: 0.509 private from public rank 2,453. Custom models (forward fragmentation DAG, a side-by-side isomer
+comparer, tree cross-attention), a de novo SMILES writer for catalogue misses, an absence gate, and no hand rules
+(no shields, locks, swap margins, ppm reorder, membership, NP-likeness or popularity). He treated eval as a guide and
+deleted narrative docs so agents read the code. Code: github.com/CarsonBurke/casmi.

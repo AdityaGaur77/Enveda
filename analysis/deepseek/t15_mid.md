@@ -136,4 +136,41 @@ Reproduction: `analysis/deepseek/work/t15m_cache.py` (one bench load), `t15m_gri
 (parity, weight grid, shipped reference), `t15m_det.py` (histograms, 4P-vs-cp ledger, window sweep),
 `t15m_fixhurt.py` (fix/hurt per weight), `t15m_null3.py` (placebo/jitter, 9 weights × 3 bases, 2000/1000 draws),
 `t15m_perm25.py` (same-shape permutation at the patch weight), results in `work/t15m_*.json`, patch addressing in
-`work/t15m_addr.py`, decoded cell in `work/t15m_cell37_decoded.py`.
+`work/t15m_addr.py`, decoded cell in `work/t15m_cell37_decoded.py`. That scratch dir was cleaned between sessions, so
+those files are no longer present; the second pass below re-derived its numbers from the two inputs that still exist
+(`n1_leakfree.load_lists`, `gl_fuse.rerank_multi`).
+
+## Second pass (Dec 14) — independent re-price, and a correction to Risk 2
+
+A separate script path re-derived the ledger from scratch, same loader and the real `gl_fuse.rerank_multi` call. It
+reproduced, to the digit: 22 mid lists, 6.5758 units, ceiling +4.42; the shipped 4P −0.3164 (107 fires, 1 fix, 12 hurt,
+halves −0.2118 / −0.1046); the shrink curve (β 0.25 → −0.0835, 0.5 → −0.2006, 1.0 → −0.3164); the `eps=0.5` margin gate
+(27 fires, −0.0351); the cp 0.667 / v11 0.661 / v10 0.446 slice AUCs. The 4-dict `[0,0,1,0]` spelling priced +0.3150 (11/4, halves +0.2514 / +0.0637); minus the −0.1667
+`tie_eps` list (`CHDGJSXGBVKFIF`) that is the w=1.0 single-dict row, +0.1484.
+
+**Correction to Risk 2.** `san` is not the best no-neural stand-in on r5. A pool-prior-only base (pop-frequency z, no
+neural term; MRR 0.2289, same 116 lists) is closer to the FC order cell 37 actually re-sorts, and there the direction
+reverses:
+
+| pop-prior base (no neural score) | units | h0 / h1 | fix/hurt |
+|---|---|---|---|
+| shipped 4P `[.48,.22,.16,.14]` | +2.4833 | +0.9057 / +1.5776 | 16 / 4 |
+| cp-only `[0,0,1,0]` | +2.6081 | +0.9672 / +1.6409 | 17 / 4 |
+| cp+v11 `[0,0,.5,.5]` | +2.4180 | +0.9354 / +1.4826 | 15 / 3 |
+| cp·2+v11 `[0,0,.667,.333]` | +2.6669 | +1.0010 / +1.6659 | 17 / 3 |
+
+So on the base the notebook actually re-sorts, the shipped vector is **not** the loser Risk 2 claims: cp-only edges it by
++0.125 units (+0.0011 MRR at 100 % reach), and the four neural variants span only 0.25 units. The site itself is worth
+≈ +2.5 units whichever variant is used, and that site is already shipped — which is why no change here is worth a probe.
+What is genuinely base-dependent is the *sign* of the shipped re-sort: −0.32 where the base already contains the same
+0.48/0.22/0.16/0.14 fusion (`nnpop`), +2.48 where it does not. The verdict is unchanged, and the cp patch's +0.125 is
+inside the variant spread and still loses to its own cp-jitter control (σ=0.25 mean +0.303, p95 +0.53 vs the arm's
++0.315; σ=0.5 mean +0.306, p95 +0.68 — 200 draws, seed 1315).
+
+One flag for whoever ships the queued `wsk`: its +0.3164 is the same base-conditional number with the sign flipped. If
+the live order entering line 820 is prior-only (FC), skipping the fusion is not free. That price belongs to
+`t14_wild.md`, not here, but it should be re-checked on an FC-order base before `wsk` ships.
+
+Not re-derived in this pass: the single-dict `w=0.16/0.25/0.5/0.75` rows, the `san` rows and the placebo draws — they
+were computed before the scratch dir was cleaned. The verdict does not depend on them: the jitter failure, the reach
+bound and the 4P-vs-cp ledger above are all independent of those rows.

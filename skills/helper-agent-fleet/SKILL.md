@@ -59,3 +59,8 @@ the rest were careful NO-GOs: useful for closing doors, but slow and costly to s
 Error tables on validation, exact-text audits of a notebook cell, pricing a fully specified rule with controls,
 enumerating thresholds/cuts, reproducing a public notebook's claim. Not "find a breakthrough" - give that to
 one strong model with the error table in hand, and expect the honest answer to be "train a better model".
+
+## Docs rot agents (CASMI26 winner)
+
+Agents defer to documentation over code and "narrativize" from it. Keep shared docs to eval records and a short
+status. In every task, point helpers at the code and the data, and ask them to cite the code line for each claim.

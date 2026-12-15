@@ -30,6 +30,10 @@ Output: `research/ASSETS.md`, one page: assets (weights, data, models) with lice
 
 ## Step 2: find the headroom before the ideas
 
+0. **Bottleneck hunt (the CASMI26 winner's method):** follow the information through the pipeline. Where is it
+   thrown away? Signs: a ranker that only sees scalar scores, z-scoring unrelated engines together, a model that
+   takes only the first formula, rules that override a model. Fix the lossiest step with a model that sees more.
+
 1. **Oracle ceilings per stage** on validation: if candidate generation were perfect, if the ranker were perfect,
    if calibration were perfect. The stage with the biggest gap is where ideas go.
 2. **Error table:** split the loss into buckets (absent / rank 2-5 / deep, per subgroup). Size each in flips.
@@ -46,6 +50,10 @@ Every week, write at least one idea of each kind:
 For each: "the default here is X" (what everyone tries; use the antialgorithm skill if installed). Do not throw the
 default away by reflex: proven recipes (past winners' weights, distillation) are defaults that WIN. Be original in
 the anatomy-driven rules; be conventional in the model stack.
+
+**Principle filter:** prefer an idea with a mechanism that makes sense over one that only scores. Hand rules
+(shields, locks, swap margins, popularity or membership priors) are the overfitting path: in CASMI26 the teams built
+on them fell to ~0.370 private while the winner, who banned them, reached 0.509.
 
 Each idea is one line: `rule/model R fixes bucket B (size S flips) because C; falsified if F`.
 

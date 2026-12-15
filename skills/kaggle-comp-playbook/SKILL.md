@@ -66,6 +66,9 @@ Read `MISTAKES.md` in this folder once per competition, and again before the fin
   never a plain copy of a public notebook. Use the sealed half to rank candidates that tie on public.
 - **GATE H, before any idea gets a slot:** `idea_size.py`. Oracle under 3 public flips or expected under 2 after
   shrink = no slot.
+- **GATE I, principle check:** every rule or prior needs a mechanism you can state, not only a score. Hand rules
+  (shields, locks, swap margins, popularity, membership) are guilty until proven on the sealed set. When two ideas
+  tie, keep the one that makes more sense.
 - **GATE G, answering the human:** one line per question they asked, first. Then status.
 
 ## When the human asks for "a big idea"

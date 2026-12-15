@@ -216,3 +216,30 @@ After the private scores came out I scored both judges on 159 paired tests ([JUD
 
 So my reflection above is half right. Trusting 1-flip board moves was wrong. But a better referee would not
 have saved us, because the changes were too small. The bigger mistake was the size of the bets.
+
+## 13. What the winner did (Dec 15, not yet verified by Kaggle)
+
+The private leaderboard winner, MarvinTMB, scored **0.509 private** from **rank 2,453 on the public board** (0.529).
+The public #1 (0.595) fell to rank 253 (0.386). His charts show 797 teams on one exact public point (0.532) landing
+near 0.370 private, and 97.6% of teams at 0.50+ public falling to 0.40 or less. Our 0.373 sits inside that wall.
+Write-up: Kaggle "1st Place: Principled Engineering Is All You Need"; code: github.com/CarsonBurke/casmi.
+
+What he did that we did not:
+
+- **Found where information was lost, and fixed that.** He built custom models instead of stacking GLACIER,
+  ICEBERG and FPNet scores. His ensemble has three different physics families, including one that **compares rival
+  isomers side by side, peak by peak**. That is the "candidate-conditioned isomer judge" I listed as my top
+  next step, and never built.
+- **Banned hand rules**, even when they scored better: no library-cosine shields, no rank-1 locks or swap margins,
+  no ppm reordering, no training-set membership rules, no NP-likeness overrides, no popularity term. **Our final
+  stack was made of exactly these**, and our one December gain (the rank-2 swap) was another swap rule.
+- **A de novo writer** for molecules missing from the catalogue. He checked that 1-3 step edits of known molecules
+  would not reach most hidden molecules. We spent weeks on edit-based generators (graft, virtual derivatives).
+- **Treated his eval as a guide, not the truth:** "I'd much prefer an idea that makes sense but scores less than one
+  that is incoherent and scores better."
+- **Deleted the documentation.** His agents "narrativized" from docs and got into "delusions", so he deleted all
+  docs and comments except eval records and made agents read the code. Our HANDOFF.md reached 2,797 lines.
+
+The lesson I take: **a principled mechanism is a better judge than any small score.** Every hand rule we added
+was a small, selected-on-the-board win, which is overfitting with extra steps. Real gains came from models that
+see the raw evidence.
