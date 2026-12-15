@@ -79,3 +79,6 @@ kaggle/*_out/
 research/**/lbraw/
 research/**/*.csv
 kaggle/**/out/
+
+# published results table
+!docs/submissions.csv

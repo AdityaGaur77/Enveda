@@ -99,7 +99,7 @@ These are for the next competition. Copy them to `~/.claude/skills/`. Start with
 |---|---|
 | [skills/kaggle-comp-playbook](skills/kaggle-comp-playbook/SKILL.md) | **Start here.** Day-1-to-final-pick plan with hard gates, and [MISTAKES.md](skills/kaggle-comp-playbook/MISTAKES.md): 19 mistakes from this project, each with its evidence and the rule that blocks it |
 | [skills/leaderboard-science](skills/leaderboard-science/SKILL.md) | How much a board move means; noise sizes; how to pick final submissions. Scripts: `lb_noise.py`, `board_log.py` (labels every board move TIE / WEAK / SIGNAL) |
-| [skills/ml-comp-research](skills/ml-comp-research/SKILL.md) | Validation first, error anatomy, pricing an idea before you spend a slot. Script: `price_idea.py`. Has the CASMI casebook and BirdCLEF 2026 lessons |
+| [skills/ml-comp-research](skills/ml-comp-research/SKILL.md) | Research and ideas: a research sweep (past winners first), error anatomy, a weekly idea portfolio, a size gate, pricing, an idea ledger. Scripts: `idea_size.py` (is the idea big enough to see?), `price_idea.py`. Has the CASMI casebook and BirdCLEF 2026 top-5 lessons |
 | [skills/kaggle-code-comp-ops](skills/kaggle-code-comp-ops/SKILL.md) | Build a probe notebook, check it, make a CPU twin, push, babysit the queue, submit. Scripts: `probe.py`, `cpu_twin.py`, `babysit.sh`, `subs.py` |
 | [skills/helper-agent-fleet](skills/helper-agent-fleet/SKILL.md) | Run cheap helper agents with task files, path checks and verdict rules. Script: `fleet.sh` |
 

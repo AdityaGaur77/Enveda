@@ -1,12 +1,13 @@
 ---
 name: ml-comp-research
-description: Research and idea generation for an ML competition or any ranking/prediction task with a hidden test set - build a trustworthy validation first, find where the errors are, generate ideas from that error anatomy, price each idea against a random-change control, and keep an idea ledger. Use when asked for "new ideas", "a breakthrough", "deep research" to raise a score, when deciding what to test next, or when starting a new competition.
+description: Research and idea generation for an ML competition or any ranking/prediction task with a hidden test set - build a trustworthy validation first, find where the errors are, generate ideas from that error anatomy, price each idea against a random-change control, and keep an idea ledger. Includes a research-sweep protocol (past winners' assets first), an idea-size gate (idea_size.py) and an idea ledger. Use when asked for "new ideas", "a breakthrough", "research" or "deep research" to raise a score, when deciding what to test next, or when starting a new competition.
 ---
 
 # ml-comp-research
 
 Distilled from CASMI26 (two months, 229 scored submissions, ~360 helper reports) and the BirdCLEF+ 2026
-winning write-up. Read `references/casmi26-casebook.md` once for what transferred to the private board
+top-5 write-ups. **For any research or idea task, follow `references/idea-generation.md`** (research sweep ->
+headroom -> idea portfolio -> size gate -> price -> ledger). It ranks idea SOURCES by their track record. Read `references/casmi26-casebook.md` once for what transferred to the private board
 and what did not; read `references/birdclef26-lessons.md` at the start of a new competition.
 
 ## Order of work (do not skip step 1)
@@ -23,10 +24,12 @@ and what did not; read `references/birdclef26-lessons.md` at the start of a new 
    ranked deep; then within the biggest bucket, what do wrong winners look like vs the truth (same formula?
    isomer type? which scorer was right?). The two ideas that worked in CASMI26 December both came from this
    table, not from literature or the web.
-4. **Generate ideas from the anatomy.** Write "the default here is X" (the standard trick everyone tries) and
+4. **Generate ideas as a portfolio** (`references/idea-generation.md` step 3): each week at least one model-level,
+   one data-level and one pipeline-level idea. Anatomy-driven rules come from the table below. Write "the default here is X" (the standard trick everyone tries) and
    look for the move specific to this data. Use the `antialgorithm` skill if installed. Options must differ in
    kind. One hypothesis per idea, stated as "rule R fixes bucket B because C".
-5. **Price** with `scripts/price_idea.py`. Bench gains are optimistic: in CASMI26, 24 bench GOs averaged +0.0003
+5. **Size gate first:** `scripts/idea_size.py` (oracle ceiling under 3 public flips -> drop; expected under
+   2 flips -> no slot). **Then price** with `scripts/price_idea.py`. Bench gains are optimistic: in CASMI26, 24 bench GOs averaged +0.0003
    on private. Shrink a bench gain by half or more before you decide it is worth a slot. The script gives delta, fixes/hurts,
    a same-size random control, split halves and a CI.
    Floor = price with rescue set to zero. Log every priced idea in a ledger file with a running count.
@@ -36,7 +39,7 @@ and what did not; read `references/birdclef26-lessons.md` at the start of a new 
 
 ## Research hygiene
 
-- Keep a no-go list with the number that killed each idea (the CASMI26 list is in the casebook). Check it before
+- Keep `templates/IDEA_LEDGER.md` and a no-go list with the number that killed each idea (the CASMI26 list is in the casebook). Check it before
   proposing anything; tell helpers to check it too.
 - Web and literature searches are for components and data sources; they rarely give the winning idea. Budget
   them; do not let "deep research" replace a day of error analysis.
@@ -48,6 +51,7 @@ and what did not; read `references/birdclef26-lessons.md` at the start of a new 
 
 ## When the user asks for "a big new idea"
 
-Answer with at most 2-3 ideas, each with: the error bucket it targets and its size on validation, the
+First run the research sweep and the error table if they are older than a week. Answer with at most 2-3
+ideas, at least one model-level, each with: the error bucket it targets and its size on validation, the
 mechanism, the cheapest offline price, the expected hidden reach, and what it costs (GPU hours, days). Say
 plainly when the honest answer is "the remaining gain needs a new trained model, not a rule".

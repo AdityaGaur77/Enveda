@@ -39,7 +39,8 @@ Read `MISTAKES.md` in this folder once per competition, and again before the fin
 
 ## Every week
 
-8. Ideas come from the biggest error bucket. At least 1 of every 5 slots tests an idea that could move the score by
+8. Ideas come from the protocol in `ml-comp-research/references/idea-generation.md`: research sweep, error table,
+   a weekly portfolio (model / data / pipeline). Ideas come from the biggest error bucket. At least 1 of every 5 slots tests an idea that could move the score by
    3+ flips. Price it first with `price_idea.py` against a random control.
 9. A public notebook may be copied for its parts. Before it replaces your base: GATE B below.
 10. Script any task done twice by hand. Ask "status" once with a script, not by reading logs.
@@ -63,6 +64,8 @@ Read `MISTAKES.md` in this folder once per competition, and again before the fin
   its evidence. Re-check it when the evidence changes.
 - **GATE F, final pick:** pick A = strongest validation evidence; pick B = different in kind. Never 2 near-clones,
   never a plain copy of a public notebook. Use the sealed half to rank candidates that tie on public.
+- **GATE H, before any idea gets a slot:** `idea_size.py`. Oracle under 3 public flips or expected under 2 after
+  shrink = no slot.
 - **GATE G, answering the human:** one line per question they asked, first. Then status.
 
 ## When the human asks for "a big idea"
